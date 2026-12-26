@@ -12,11 +12,11 @@ function wallAt(part: number): [x: number, y: number, nx: number, ny: number] {
 export function drawFace(canvas: HTMLCanvasElement, pose: Pose): void {
   const by = Math.min(2, devicePixelRatio || 1), { clientWidth: width, clientHeight: height } = canvas; if (!width) return;
   if (canvas.width !== Math.round(width * by) || canvas.height !== Math.round(height * by)) { canvas.width = Math.round(width * by); canvas.height = Math.round(height * by); }
-  const pen = canvas.getContext('2d')!, unit = Math.min(width / 17.6, height / 19); pen.setTransform(by, 0, 0, by, 0, 0); pen.clearRect(0, 0, width, height); pen.translate(width / 2 - 5.2 * unit, height - 1.2 * unit); pen.scale(unit, unit); pen.lineJoin = pen.lineCap = 'round';
+  const pen = canvas.getContext('2d')!, unit = Math.min(width / 17.6, height / 23); pen.setTransform(by, 0, 0, by, 0, 0); pen.clearRect(0, 0, width, height); pen.translate(width / 2 - 5.2 * unit, height - 1.2 * unit); pen.scale(unit, unit); pen.lineJoin = pen.lineCap = 'round';
   const last = pose.tubes - 1, wide = (n: number) => pose.wide[pose.from + n], lips = Math.min(2.4, wide(last)), jaw = Math.min(2.6, (wide(last) + wide(Math.round(last * 0.85))) / 2);
   const [, lipY] = wallAt(1), lower = lipY + lips;
   // Head, neck and face.
-  pen.beginPath(); pen.moveTo(-2.6, 1.6); pen.bezierCurveTo(-2.4, -5, -4.8, -8, -4.2, -12.4); pen.bezierCurveTo(-3.6, -17.4, 6, -19, 8.6, -15.6); pen.bezierCurveTo(9.2, -14.9, 9.2, -14.4, 9.5, -13.9); pen.bezierCurveTo(10.4, -12.7, 11.4, -12.1, 11.2, -11.5); pen.bezierCurveTo(11, -11, 10.1, -11.2, 9.9, -10.9);
+  pen.beginPath(); pen.moveTo(-2.6, 1.6); pen.bezierCurveTo(-2.4, -5, -4.8, -8, -4.2, -12.4); pen.bezierCurveTo(-3.9, -19, 0.2, -21.7, 3.9, -21.5); pen.bezierCurveTo(7.4, -21.3, 9, -18.8, 8.8, -16.2); pen.bezierCurveTo(8.7, -15.3, 8.9, -14.6, 9.5, -13.9); pen.bezierCurveTo(10.4, -12.7, 11.4, -12.1, 11.2, -11.5); pen.bezierCurveTo(11, -11, 10.1, -11.2, 9.9, -10.9);
   pen.bezierCurveTo(10.1, -10.5, 10.6, lipY - 0.5, 10.1, lipY); pen.lineTo(9.5, lipY); pen.lineTo(9.5, lower); pen.lineTo(10, lower + 0.05); pen.bezierCurveTo(10.5, lower + 0.7, 9.7, lower + 0.9, 9.8, lower + 1.4); pen.bezierCurveTo(10.4, lower + 3, 8.4, lower + 3.6, 6.6, lower + 3.3 - jaw * 0.2); pen.bezierCurveTo(4.6, lower + 3.2, 4, -2.4, 4.4, 1.6); pen.closePath(); pen.fillStyle = SKIN; pen.fill();
   // The way through the nose, and the flap that shuts it off.
   pen.strokeStyle = INSIDE; pen.lineWidth = 0.75; pen.globalAlpha = 0.25 + 0.75 * Math.min(1, pose.nose * 1.5); pen.beginPath(); pen.moveTo(0.9, -9.7); pen.bezierCurveTo(2.2, -13.2, 7, -13, 10.1, -11.7); pen.stroke(); pen.globalAlpha = 1;

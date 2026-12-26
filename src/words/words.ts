@@ -17,6 +17,7 @@ export function syllables(phones: string[]): string[][] {
 
 // Letters to sounds. The first rule that fits is used; ^ is the word's start and $ its end, V stands for a vowel letter and C for a consonant.
 const RULES: Array<[string, string, string, string]> = ([
+  ['^', 'i', '$', 'AY'], ['^', 'the', '$', 'DH AX'], ['', 'all', '', 'AO L'], ['', 'ine', '$', 'AY N'],
   ['', 'tion', '', 'SH AX N'], ['', 'sion', '', 'ZH AX N'], ['', 'ture', '$', 'CH ER'], ['', 'ough', '', 'OW'], ['', 'augh', '', 'AO'], ['', 'eigh', '', 'EY'], ['', 'igh', '', 'AY'], ['', 'tch', '', 'CH'], ['', 'dge', '', 'JH'], ['', 'sch', '', 'S K'], ['^', 'kn', '', 'N'], ['^', 'wr', '', 'R'], ['^', 'ps', '', 'S'], ['', 'mb', '$', 'M'], ['^', 'gn', '', 'N'], ['', 'ous', '$', 'AX S'], ['', 'ing', '$', 'IH NG'], ['', 'ies', '$', 'IY Z'], ['', 'le', '$', 'AX L'],
   ['', 'ch', '', 'CH'], ['', 'sh', '', 'SH'], ['', 'th', '', 'TH'], ['', 'ph', '', 'F'], ['', 'gh', '', 'G'], ['', 'wh', '', 'W'], ['', 'ck', '', 'K'], ['', 'ng', '', 'NG'], ['', 'nk', '', 'NG K'], ['', 'qu', '', 'K W'],
   ['', 'air', '', 'EH R'], ['', 'are', '$', 'EH R'], ['', 'ear', '', 'IH R'], ['', 'eer', '', 'IH R'], ['', 'ire', '$', 'AY ER'], ['', 'ore', '$', 'AO R'], ['', 'our', '', 'AO R'], ['', 'ure', '$', 'Y UH R'], ['', 'ar', '', 'AA R'], ['', 'er', '', 'ER'], ['', 'ir', '', 'ER'], ['', 'ur', '', 'ER'], ['', 'or', '', 'AO R'],

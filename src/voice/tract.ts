@@ -4,7 +4,7 @@
 
 export const RATE = 44100;
 // Sound crosses one tube in half a sample: about four millimetres. A man's is some 44 of them, a child's 32.
-export const LONGEST = 48, NOSE = 28;
+export const LONGEST = 54, NOSE = 28;
 // Where along the way, from the voice box to the lips, the nose branches off.
 export const BRANCH = 0.4;
 
